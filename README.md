@@ -1,15 +1,24 @@
-# Power BI Sink — a Roboflow Workflows plugin
+# inference-powerbi-sink
 
-A pip-installable [Roboflow Workflows](https://inference.roboflow.com/workflows/about/)
-**sink block** that streams detection results from a Workflow straight into a
-**Power BI streaming / push dataset**, so you can build live dashboards on top of
-computer-vision output.
+A [Roboflow Workflows](https://docs.roboflow.com/workflows) sink block that streams
+detection results straight to a Power BI push dataset. Install it, point it at a push
+URL, and every workflow run posts its detections to your Power BI dashboard in real time.
 
-The block (`sahil_bi/power_bi_sink@v1`) is an *external plugin*: it needs no changes
-to `roboflow/inference` and loads into any local `inference` server via the
-`WORKFLOWS_PLUGINS` environment variable.
+It ships as an external Workflows plugin, so it drops into any inference server through
+the `WORKFLOWS_PLUGINS` env var with no fork or core change required.
 
----
+## What it does
+
+- Takes a `predictions` input and POSTs it to a Power BI streaming/push dataset
+- Two modes: one row per detection (class, confidence, box, center) or aggregate class counts
+- Push URL is handled as a secret, marked private in the UI, and never logged, including in error messages
+- Mirrors Roboflow's own `webhook_sink` contract: `fire_and_forget`, `cooldown_seconds`, and `error_status` / `throttling_status` / `message` outputs
+
+## Status
+
+Working and tested. 24 unit tests covering manifest validation, both transform modes,
+empty-prediction and HTTP-error handling, cooldown throttling, and secret safety.
+Verified to load through the inference engine's plugin path as `sahil_bi/power_bi_sink@v1`.
 
 ## Why a push dataset (and not the Power BI REST API)?
 
