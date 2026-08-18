@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sahil-powerbi-sink"
+version = "0.1.0"
+description = "Roboflow Workflows sink block that streams detection results into a Power BI push dataset."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Sahil Mehta" }]
+keywords = ["roboflow", "workflows", "power-bi", "computer-vision", "sink"]
+dependencies = [
+    # The plugin runs inside an `inference` server, which already provides the
+    # workflow framework plus supervision/requests/fastapi. Pinned to the first
+    # release exposing the RuntimeRestriction / AirGappedAvailability block API.
+    "inference>=1.4.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+    "responses>=0.23",
+]
+
+[project.urls]
+Homepage = "https://github.com/roboflow/inference"
+
+[tool.setuptools.packages.find]
+include = ["sahil_powerbi_sink*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "inputs": [
+    { "type": "WorkflowImage", "name": "image" },
+    { "type": "WorkflowParameter", "name": "power_bi_push_url" }
+  ],
+  "steps": [
+    {
+      "type": "roboflow_core/roboflow_object_detection_model@v2",
+      "name": "model",
+      "images": "$inputs.image",
+      "model_id": "yolov8n-640"
+    },
+    {
+      "type": "sahil_bi/power_bi_sink@v1",
+      "name": "power_bi",
+      "predictions": "$steps.model.predictions",
+      "push_url": "$inputs.power_bi_push_url",
+      "mode": "per_detection",
+      "image_id": "front-door-cam",
+      "fire_and_forget": false,
+      "cooldown_seconds": 5
+    }
+  ],
+  "outputs": [
+    { "type": "JsonField", "name": "status", "selector": "$steps.power_bi.message" },
+    { "type": "JsonField", "name": "error_status", "selector": "$steps.power_bi.error_status" }
+  ]
+}
